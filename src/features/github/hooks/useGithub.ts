@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { githubApi } from "@/lib/github";
+import { githubApi } from "@/features/github/api/github";
 
 export function useRepo(owner: string, repo: string) {
   return useQuery({
@@ -17,7 +17,11 @@ export function useContributors(owner: string, repo: string) {
   });
 }
 
-export function usePullRequests(owner: string, repo: string, state: "open" | "closed" | "all" = "open") {
+export function usePullRequests(
+  owner: string,
+  repo: string,
+  state: "open" | "closed" | "all" = "open",
+) {
   return useQuery({
     queryKey: ["pulls", owner, repo, state],
     queryFn: () => githubApi.getPullRequests(owner, repo, state),
@@ -25,7 +29,11 @@ export function usePullRequests(owner: string, repo: string, state: "open" | "cl
   });
 }
 
-export function useIssues(owner: string, repo: string, state: "open" | "closed" | "all" = "open") {
+export function useIssues(
+  owner: string,
+  repo: string,
+  state: "open" | "closed" | "all" = "open",
+) {
   return useQuery({
     queryKey: ["issues", owner, repo, state],
     queryFn: () => githubApi.getIssues(owner, repo, state),

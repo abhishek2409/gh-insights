@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { getRepoURL, parseRepoInput } from "@/lib/utils";
+import { getRepoURL, parseRepoInput } from "@/features/github";
 
 interface RepoSearchProps {
   owner?: string;
