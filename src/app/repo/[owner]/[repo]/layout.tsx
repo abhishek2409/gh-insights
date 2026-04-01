@@ -1,5 +1,5 @@
 import { Sidebar } from "@/components/layout/Sidebar";
-import { RepoSearch } from "@/components/search/RepoSearch";
+import { GithubSidebar, RepoSearch } from "@/features/github";
 
 interface RepoLayoutProps {
   children: React.ReactNode;
@@ -13,12 +13,14 @@ export default async function RepoLayout({
   const { owner, repo } = await params;
 
   return (
-    <div className="flex  flex-col px-6">
+    <div className="flex flex-col px-6">
       <div className="flex items-center justify-end border-b border-gray-200 py-4 mb-6 sticky top-0 bg-white z-40">
         <RepoSearch owner={owner} repo={repo} />
       </div>
-      <div className="flex">
-        <Sidebar owner={owner} repo={repo} />
+      <div className="flex w-full mx-auto flex-col md:flex-row">
+        <Sidebar>
+          <GithubSidebar owner={owner} repo={repo} />
+        </Sidebar>
         <div className="flex-1 p-6 overflow-auto">{children}</div>
       </div>
     </div>

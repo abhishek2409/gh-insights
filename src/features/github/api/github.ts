@@ -3,7 +3,7 @@ import type {
   GithubIssue,
   GithubPullRequest,
   GithubRepo,
-} from "@/types/github";
+} from "@/features/github/types/github";
 
 const BASE_URL = "https://api.github.com";
 
@@ -33,13 +33,21 @@ export const githubApi = {
   getContributors: (owner: string, repo: string) =>
     githubFetch<GithubContributor[]>(`/repos/${owner}/${repo}/contributors`),
 
-  getPullRequests: (owner: string, repo: string, state: "open" | "closed" | "all" = "open") =>
+  getPullRequests: (
+    owner: string,
+    repo: string,
+    state: "open" | "closed" | "all" = "open",
+  ) =>
     githubFetch<GithubPullRequest[]>(
-      `/repos/${owner}/${repo}/pulls?state=${state}&per_page=30`
+      `/repos/${owner}/${repo}/pulls?state=${state}&per_page=30`,
     ),
 
-  getIssues: (owner: string, repo: string, state: "open" | "closed" | "all" = "open") =>
+  getIssues: (
+    owner: string,
+    repo: string,
+    state: "open" | "closed" | "all" = "open",
+  ) =>
     githubFetch<GithubIssue[]>(
-      `/repos/${owner}/${repo}/issues?state=${state}&per_page=30`
+      `/repos/${owner}/${repo}/issues?state=${state}&per_page=30`,
     ),
 };
