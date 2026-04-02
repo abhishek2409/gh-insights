@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.96.1",
+    "@xyflow/react": "^12.10.2",
     "clsx": "^2.1.1",
     "flowbite-react": "^0.12.17",
     "next": "16.2.2",
