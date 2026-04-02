@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GH Insights
+
+GH Insights is a Next.js app for exploring public GitHub repositories and experimenting with CI/CD workflows in a visual pipeline builder.
+
+It has two main areas:
+
+- GitHub repository insights for overview, issues, pull requests, and contributors
+- A drag-and-drop pipeline builder with configurable workflow nodes and JSON import/export
+
+## Features
+
+- Search a public repository using `owner/repo` or a full GitHub URL
+- View repository stats like stars, forks, watchers, issues, language, license, and recent activity
+- Browse open, closed, or all issues and pull requests
+- Inspect top contributors for a repository
+- Build visual pipelines with trigger, build, test, lint, deploy, notify, condition, and approval nodes
+- Simulate pipeline execution with animated run states
+- Export and import pipelines as JSON
+
+## Tech Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- TanStack Query
+- React Flow (`@xyflow/react`)
+- Flowbite React
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Start the development server:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open `http://localhost:3000` in your browser.
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+The app works without authentication for public GitHub data, but GitHub rate limits unauthenticated requests heavily.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Create `.env.local` and add:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```env
+NEXT_PUBLIC_GITHUB_TOKEN=your_github_personal_access_token
+```
 
-## Deploy on Vercel
+This increases GitHub API limits for local development.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Available Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm dev
+pnpm build
+pnpm start
+pnpm lint
+```
+
+## App Structure
+
+- `/` - landing page with repository search and entry point to the pipeline builder
+- `/repo/[owner]/[repo]/overview` - repository summary and stats
+- `/repo/[owner]/[repo]/issues` - issues list with state filters
+- `/repo/[owner]/[repo]/pulls` - pull requests list with state filters
+- `/repo/[owner]/[repo]/contributors` - contributors list
+- `/builder` - visual pipeline builder
+
+## Notes
+
+- Repository data is fetched from the public GitHub REST API
+- The insights views are built around public repositories
+- Pipeline execution is currently a visual simulation, not a real CI runner
